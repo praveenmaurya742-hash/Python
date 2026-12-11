@@ -52,4 +52,3 @@ print(sum(expenses))
 #even numbers(1-20)
 for i in range(2,31,3):
     print(i)
-    
