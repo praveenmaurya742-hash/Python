@@ -1,0 +1,3 @@
+Name:Praveen
+Age:22
+course: Python
