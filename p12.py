@@ -44,3 +44,7 @@ names =["ram","shyam"]
 result = [ n.upper() for n in names]
 print(result)
 
+########
+nums = [ 2,3,4,5 , 8,11,14,17]
+result = [x*3 for x in nums if x > 8]
+print(result)
