@@ -167,4 +167,255 @@ class Prodect:
 
 p = Prodect(500 ,3)
 print(p.total())
-    
+
+#Module 20 – OOP (Object Oriented Programming)
+# 1 class - blueprint
+class Student:
+    name ="Amit"
+    age = 21
+
+# object - instance of class
+class Student:
+    name ="Amit"
+s1 =Student()
+s2 = Student()
+print(s1.name)
+print(s2.name)
+
+# 3 Constructor - __init__()
+class Student:
+    def __init__(self,name,age):
+        self.name =name
+        self.age =age
+s1 = Student("Amit",21)
+s2 = Student("Rahul", 23)
+
+print(s1.name,s1.age)
+print(s2.name,s2.age)
+
+#4 self - Current Object
+class Employee:
+    def __init__(self,name):
+        self.name =name
+e1 = Employee("Amit")
+e2 = Employee("Rahul")
+print(e1.name)
+print(e2.name)
+
+# 5 method - function inside class
+class Student:
+    def __init__(self, name):
+        self.name = name
+    def greet(self):
+        print("Hrllo", self.name)
+s= Student("Rahul")
+s.greet()
+
+# 2 example - calculator
+class Calculator:
+    def add(self, a, b):
+        return a + b
+
+    def multiply(self, a, b):
+        return a * b
+
+c = Calculator()
+
+print(c.add(10, 20))
+print(c.multiply(10, 20))
+
+# 3 Product total Price
+
+class Prodect:
+    def __init__(self,price, quantity):
+        self.price = price
+        self.quantity =quantity
+    def total(self):
+        return self.price*self.quantity
+p= Prodect(500,4)
+print(p.total())     
+
+# inhertance - code Reusability
+class Employee:
+    def login(self):
+        print("Employee logged in")
+
+class Developer(Employee):
+    def coding(self):
+        print("Writing code")
+
+d = Developer()
+d.login()
+d.coding()
+
+# types Of Inheritance
+# A. Single Inheritance
+class Father:
+    def show(self):
+        print("Father class")
+class Son(Father):
+    pass
+s = Son()
+s.show
+
+# B. Multiple INheritance
+class Father:
+    def skill(self):
+        print("Driving")
+class Mother:
+    def skill2(self):
+        print("Cooking")
+
+class Child (Father, Mother):
+    pass
+c =Child()
+c.skill()
+c.skill2()
+
+# c Multilevel inheritance
+class A:
+    def show_a(self):
+        print("Class A")
+
+class B(A):
+    def show_b(self):
+        print("Class B")
+
+class C(B):
+    def show_c(self):
+        print("Class C")
+
+c = C()
+
+c.show_a()
+c.show_b()
+c.show_c()
+
+#  d.Hierarchical inheritance
+class Animal:
+    def eat(self):
+        print("Eating food")
+
+class Dog(Animal):
+    pass
+
+class Cat(Animal):
+     pass
+
+d = Dog()
+c = Cat()
+
+d.eat()
+c.eat()
+
+# E. hybrid inheritance
+class A:
+    def show(self):
+        print("Class A")
+
+class B(A):
+    pass
+
+class C(A):
+    pass
+
+class D(B, C):
+    pass
+
+d = D()
+d.show()
+
+# 7. Polymorphism - One Name, Multiple Forms
+
+# 1 animal sound
+class Dog:
+    def sound(self):
+        print("Bark")
+
+class Cat:
+    def sound(self):
+        print("Meow")
+
+for animal in [Dog(), Cat()]:
+    animal.sound()
+
+# 2. Payment system
+class UPI:
+    def pay(self):
+        print("UPI Payment")
+
+class Cash:
+    def pay(self):
+        print("Cash Payment")
+
+class Card:
+    def pay(self):
+        print("Card Payment")
+for payment in [UPI(), Cash(), Card()]:
+    payment.pay()
+#Example 3 – Method Overriding
+class Animal:
+    def sound(self):
+        print("Animal sound")
+
+class Dog(Animal):
+    def sound(self):
+        print("Bark")
+
+d = Dog()
+d.sound()
+
+#Example 4 – Built-in Polymorphism
+print(len("Python"))
+print(len([10, 20, 30]))
+print(len({"name": "Amit", "age": 21}))
+
+#8. Super Method – super()
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name, marks):
+        super().__init__(name)
+        self.marks = marks
+
+    def show(self):
+        print(self.name, self.marks)
+
+s = Student("Amit", 85)
+s.show()
+
+#Complete Practical – Employee Management System
+class Employee:
+
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def details(self):
+        print("Name:", self.name)
+        print("Salary:", self.salary)
+
+    def work(self):
+        print("Employee working")
+
+
+class Developer(Employee):
+
+    def work(self):
+        print("Developing software")
+
+
+class Manager(Employee):
+
+    def work(self):
+        print("Managing team")
+d = Developer("Amit", 50000)
+m = Manager("Rahul", 80000)
+
+for employee in [d, m]:
+    employee.details()
+    employee.work()
+    print("---------------")
+
